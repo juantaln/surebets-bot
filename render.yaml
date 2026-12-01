@@ -1,0 +1,17 @@
+services:
+  - type: worker
+    name: surebet-bot
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python surebet_bot.py
+    envVars:
+      - key: ODDS_API_KEY
+        sync: false
+      - key: ODDSPAPI_KEY
+        sync: false
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        value: "-5322662043"
+    autoDeploy: true
